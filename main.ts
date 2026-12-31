@@ -4,9 +4,12 @@
 // this sandbox runs with no network and env_secrets: false.
 
 import { chmodSync, copyFileSync, mkdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
+// Own fix: read the bind receipt next to this entrypoint (the /bot copy), not from a relative path.
+const HERE = dirname(fileURLToPath(import.meta.url));
+const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? HERE;
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(OUTPUT_DIR, { recursive: true });
