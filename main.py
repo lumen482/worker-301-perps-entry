@@ -24,6 +24,7 @@ def main() -> int:
     except OSError as exc:
         print(f"PREDICTED.json could not be copied from {bot_dir}: {exc}", file=sys.stderr)
         return 1
+    print("[worker-301-perps] sandbox entrypoint ready")
     return 0
 
 
