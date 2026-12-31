@@ -31,7 +31,7 @@ const UNIT_MULTIPLIER = 1;
 // Decimals a partial sell is rounded down to; a full close sends the exact quantity held.
 const QTY_DECIMALS = 2;
 // How far the fast average must sit from the slow one, as a fraction, before the bot acts.
-const SIGNAL_THRESHOLD = 0.004;
+const SIGNAL_THRESHOLD = Number(process.env.SIGNAL_THRESHOLD ?? 0.004);
 
 // Own tuning: a short gap between submissions keeps the tape tidy on this late join.
 const OWN_MIN_ORDER_GAP_MS = 5000;
